@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Doshab Fatima!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0d0208;
+            background-image: radial-gradient(circle at center, #2d0b1e 0%, #0d0208 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #fff;
+            padding: 15px;
+        }
+        .card {
+            background: rgba(20, 5, 15, 0.9);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.25);
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        
+        /* Step 1: Input Screen */
+        .sub-title { font-size: 18px; color: #ffb6c1; margin-bottom: 8px; }
+        .main-title { font-size: 26px; margin-bottom: 25px; font-weight: 600; }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 182, 193, 0.5);
+            border-radius: 30px;
+            color: #fff;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .btn-go {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 75, 43, 0.4);
+            transition: 0.3s;
+        }
+        .btn-go:hover { transform: scale(1.05); }
+
+        /* Step 2: Fireball Screen */
+        #firework-screen, #cake-screen { display: none; }
+        
+        .fire-crown { font-size: 32px; margin-bottom: 10px; }
+        .pink-neon-text {
+            font-size: 34px;
+            color: #ff69b4;
+            text-shadow: 0 0 10px #ff1493, 0 0 20px #ff1493, 0 0 30px #ff1493;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .sub-text { color: #eeeeee; font-size: 15px; margin-top: 15px; line-height: 1.5; }
+
+        /* Step 3: Doll & Wish Box */
+        .img-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .wish-box {
+            border: 1px solid #ffd700;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.6);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+        }
+        .wish-box h2 { 
+            color: #ffd700; 
+            font-size: 24px; 
+            margin-bottom: 10px; 
+            font-family: 'Georgia', serif;
+        }
+        .wish-box p { color: #fff; font-size: 14px; line-height: 1.6; }
+        .footer-note { font-size: 13px; color: #ffb6c1; margin-top: 15px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <!-- Step 1: Input Name -->
+    <div id="input-screen" class="card">
+        <p class="sub-title">Hi there! 💕</p>
+        <h2 class="main-title">What's your name?</h2>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button class="btn-go" onclick="startCelebration()">Let's Go! ✨</button>
+    </div>
+
+    <!-- Step 2: Fireball Wish -->
+    <div id="firework-screen" class="card">
+        <div class="fire-crown">👑</div>
+        <h1 class="pink-neon-text">Happy Birthday<br>Bestie! 💕</h1>
+        <p class="sub-text">You are amazing, beautiful and truly<br>one of a kind! ✨</p>
+        <br><br>
+        <button class="btn-go" onclick="showCake()">Next Page ➡️</button>
+    </div>
+
+    <!-- Step 3: Doll & Custom Wish -->
+    <div id="cake-screen" class="card">
+        <div class="img-container">
+            <img id="dollImage" src="birthday_doll.png" alt="Doll holding birthday cake">
+        </div>
+
+        <div class="wish-box">
+            <h2 id="finalName">Happy Birthday<br>Doshab Fatima 💕</h2>
+            <p>May your all dreams come true.<br>Stay happy, stay blessed and<br>keep shining always! ✨</p>
+        </div>
+        <p class="footer-note">Made with love, just for you! 💕</p>
+    </div>
+
+    <script>
+        function startCelebration() {
+            var name = document.getElementById('nameInput').value;
+            if (name.trim() === "") {
+                alert("Please enter a name first!");
+                return;
+            }
+            document.getElementById('input-screen').style.display = 'none';
+            document.getElementById('firework-screen').style.display = 'block';
+        }
+
+        function showCake() {
+            var name = document.getElementById('nameInput').value;
+            document.getElementById('firework-screen').style.display = 'none';
+            document.getElementById('cake-screen').style.display = 'block';
+            
+            if(name.trim() !== "") {
+                document.getElementById('finalName').innerHTML = "Happy Birthday<br>" + name + " 💕";
+            }
+        }
+    </script>
+</body>
+</html>
+
